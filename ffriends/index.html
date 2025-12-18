@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Private Login</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: #fff;
+    }
+    .login-card {
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(15px);
+      padding: 2.5rem;
+      border-radius: 20px;
+      width: 320px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+      text-align: center;
+    }
+    h1 { margin-bottom: 0.5rem; color: #fcd34d; }
+    p { font-size: 0.95rem; color: #cbd5e1; margin-bottom: 1.5rem; }
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 10px;
+      border: none;
+      background: #0f172a;
+      color: white;
+      font-size: 1rem;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 15px;
+      border-radius: 12px;
+      border: none;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      background: linear-gradient(135deg, #fcd34d, #f97316);
+      color: #000;
+      transition: transform 0.2s;
+    }
+    button:hover { transform: scale(1.05); }
+    .error { color: #f87171; font-size: 0.85rem; margin-top: 10px; }
+  </style>
+</head>
+<body>
+
+  <div class="login-card">
+    <h1>Members Login</h1>
+    <p>Enter your username and password</p>
+
+    <input type="text" id="username" placeholder="Username" />
+    <input type="password" id="password" placeholder="Password" />
+    <button onclick="login()">Login</button>
+    <div id="error" class="error"></div>
+  </div>
+
+  <script>
+    /* LOGIN DATABASE */
+    const users = {
+      "Sir Sourabh": { password: "Class Teacher", page: "5.html" },
+      "Arya Subhi": { password: "tooper", page: "6.html" },
+      "Raj aryan": { password: "funny", page: "7.html" },
+      "Aviral": { password: "jawline", page: "8.html" },
+      "Sakshi": { password: "sister", page: "9.html" }
+    };
+
+    function login() {
+      const u = document.getElementById('username').value.toLowerCase();
+      const p = document.getElementById('password').value;
+      const err = document.getElementById('error');
+
+      if (!users[u] || users[u].password !== p) {
+        err.textContent = "Invalid username or password";
+        return;
+      }
+
+      // Redirect to personal portfolio
+      window.location.href = users[u].page;
+    }
+  </script>
+
+</body>
+</html>
